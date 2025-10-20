@@ -1,0 +1,196 @@
+/* Import font */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap');
+
+/* === Global Styles === */
+:root {
+  /* Primary colors */
+  --light-red: hsl(0, 100%, 67%);
+  --orangey-yellow: hsl(39, 100%, 56%);
+  --green-teal: hsl(166, 100%, 37%);
+  --cobalt-blue: hsl(234, 85%, 45%);
+
+  /* Gradient colors */
+  --light-slate-blue: hsl(252, 100%, 67%);
+  --light-royal-blue: hsl(241, 81%, 54%);
+  --violet-blue: hsla(256, 72%, 46%, 1);
+  --persian-blue: hsla(241, 72%, 46%, 0);
+
+  /* Neutral colors */
+  --white: hsl(0, 0%, 100%);
+  --pale-blue: hsl(221, 100%, 96%);
+  --light-lavender: hsl(241, 100%, 89%);
+  --dark-gray-blue: hsl(224, 30%, 27%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 18px;
+  background-color: var(--pale-blue);
+  color: var(--dark-gray-blue);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* === Container Layout === */
+.container {
+  background: var(--white);
+  display: flex;
+  flex-direction: row;
+  max-width: 700px;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* === Left Column === */
+.left-col {
+  background: linear-gradient(var(--light-slate-blue), var(--light-royal-blue));
+  color: var(--white);
+  text-align: center;
+  padding: 2.5rem;
+  flex: 1;
+  border-radius: 25px;
+}
+
+.left-col p:first-child {
+  color: var(--light-lavender);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.result-circle {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(var(--violet-blue), var(--persian-blue));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.result-circle .score {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.result-circle .out-of {
+  color: var(--light-lavender);
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.left-col h1 {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  font-size: 2.5rem;
+}
+
+.left-col p:last-child {
+  font-size: 1.2rem;
+  color: var(--light-lavender);
+  line-height: 1.4;
+}
+
+/* === Right Column === */
+.right-col {
+  flex: 1;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.right-col h2 {
+  font-weight: 700;
+  margin-bottom: .5rem;
+  color: var(--dark-gray-blue);
+}
+
+/* === Summary Items === */
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Add different background colors for each category */
+.summary-item:nth-child(2) {
+  background-color: hsla(0, 100%, 67%, 0.1);
+  color: var(--light-red);
+}
+.summary-item:nth-child(3) {
+  background-color: hsla(39, 100%, 56%, 0.1);
+  color: var(--orangey-yellow);
+}
+.summary-item:nth-child(4) {
+  background-color: hsla(166, 100%, 37%, 0.1);
+  color: var(--green-teal);
+}
+.summary-item:nth-child(5) {
+  background-color: hsla(234, 85%, 45%, 0.1);
+  color: var(--cobalt-blue);
+}
+
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.item-score {
+  color: var(--dark-gray-blue);
+}
+
+.item-score .score-number {
+  font-weight: 800;
+  color: var(--dark-gray-blue);
+}
+
+/* === Button === */
+.continue-button {
+  background-color: var(--dark-gray-blue);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  padding: 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 1rem;
+}
+
+.continue-button:hover {
+  background: linear-gradient(var(--light-slate-blue), var(--light-royal-blue));
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .left-col {
+    border-radius: 0 0 25px 25px;
+  }
+
+  .right-col {
+    padding: 2rem;
+  }
+}
